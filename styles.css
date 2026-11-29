@@ -284,3 +284,6 @@ h3 {
 
 /* two photos side by side */
 .photo-row { grid-template-columns: repeat(2, 1fr); max-width: 620px; }
+
+/* details placeholder */
+.lede.stay-tuned { margin-bottom: 8px; }
