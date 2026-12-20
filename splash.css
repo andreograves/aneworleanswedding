@@ -171,3 +171,18 @@ body { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .enter.show { animation: none; box-shadow: 0 0 22px 4px rgba(201,164,95,.4); text-shadow: 0 0 8px rgba(201,164,95,.6); }
 }
+
+/* ---------- "Tap to shuffle" glow: same gold pulse as Geaux ---------- */
+@keyframes prompt-glow {
+  0%, 100% { opacity: .75; color: var(--ink); text-shadow: 0 0 0 rgba(201,164,95,0);
+             box-shadow: 0 0 0 0 rgba(201,164,95,0), 0 0 10px 0 rgba(201,164,95,.16); }
+  50%      { opacity: 1; color: #8a6a2e; text-shadow: 0 0 10px rgba(201,164,95,.75);
+             box-shadow: 0 0 0 4px rgba(201,164,95,.12), 0 0 26px 6px rgba(201,164,95,.42); }
+}
+.prompt {
+  padding: 12px 16px 12px 22px;    /* extra left balances letter-spacing */
+  border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+  background: rgba(255,250,240,.55);
+  animation: prompt-glow 2.4s ease-in-out infinite;
+}
+.prompt.hide { animation: none; opacity: 0; }
