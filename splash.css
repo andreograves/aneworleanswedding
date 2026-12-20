@@ -157,3 +157,17 @@ body { cursor: pointer; }
 .boomerang { position: fixed; left: 0; top: 0; z-index: 900; width: calc(var(--w) * var(--grow) * 0.72);   /* in proportion to the revealed card */ pointer-events: none;
   filter: drop-shadow(0 8px 10px rgba(60,18,24,.3)); will-change: transform; }
 .boomerang svg { display: block; width: 100%; height: auto; }
+
+/* ---------- Geaux glow: a slow gold pulse so it reads as clickable ---------- */
+@keyframes geaux-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,164,95,0), 0 0 10px 0 rgba(201,164,95,.18);
+             text-shadow: 0 0 0 rgba(201,164,95,0); color: var(--ink); }
+  50%      { box-shadow: 0 0 0 4px rgba(201,164,95,.14), 0 0 28px 6px rgba(201,164,95,.45);
+             text-shadow: 0 0 10px rgba(201,164,95,.75); color: #8a6a2e; }
+}
+.enter.show { background: rgba(255,250,240,.55); animation: geaux-glow 2.4s ease-in-out 1s infinite; }
+.enter.show:hover, .enter.show:focus-visible { animation: none; color: var(--paper); background: var(--deep);
+  box-shadow: 0 0 22px 4px rgba(201,164,95,.5); text-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .enter.show { animation: none; box-shadow: 0 0 22px 4px rgba(201,164,95,.4); text-shadow: 0 0 8px rgba(201,164,95,.6); }
+}
